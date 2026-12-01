@@ -1,6 +1,10 @@
 # left arm configuration
 left:
   arm_kinematics: "kinematics/ur5_left.yaml"
+  # UR servoj (position control only, real robot). gain [100-3000]: higher = sharper, more jerk/vibration.
+  # lookahead_time [0.03-0.2 s]: higher = smoother, but adds about that much delay.
+  servoj_gain: 750
+  servoj_lookahead_time: 0.03
   arm_joint_limits: "limits/half_joint_limits.yaml"
   arm_pose:
     x: -0.765
@@ -33,6 +37,10 @@ left:
 # right arm configuration
 right:
   arm_kinematics: "kinematics/ur5_right.yaml"
+  # UR servoj (position control only, real robot). gain [100-3000]: higher = sharper, more jerk/vibration.
+  # lookahead_time [0.03-0.2 s]: higher = smoother, but adds about that much delay.
+  servoj_gain: 750
+  servoj_lookahead_time: 0.1
   arm_joint_limits: "limits/half_joint_limits.yaml"
   arm_pose:
     x: 0.765
