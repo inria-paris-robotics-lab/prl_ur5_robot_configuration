@@ -1,6 +1,6 @@
 # left arm network configuration
 left_network:
-  ip: "192.168.1.21"
+  ip: "192.168.2.21"
   script_command_port: "50005"
   reverse_port: "50001"
   script_sender_port: "50002"
@@ -8,7 +8,7 @@ left_network:
 
 # right arm networkconfiguration
 right_network:
-  ip: "192.168.1.20"
+  ip: "192.168.2.20"
   script_command_port: "50010"
   reverse_port: "50006"
   script_sender_port: "50007"
