@@ -60,14 +60,16 @@ cameras:
     
     # --- FLUX AND RESOLUTION---
     enable_color: true
+    color_width: 1280                    # explicit: the calibration (camera_rig) checks it
+    color_height: 720
     enable_depth: true
     enable_ir: false
     color_fps: 15
     depth_fps: 15
     ir_fps: 15
-    enable_point_cloud: true
+    enable_point_cloud: false            # clouds rebuilt from depth/image_raw/compressedDepth (17 MB -> 0.4 MB per frame)
     
-    enable_colored_point_cloud: true
+    enable_colored_point_cloud: false
     depth_registration: true
     enable_frame_sync: true
     
@@ -77,7 +79,9 @@ cameras:
     trigger2image_delay_us: 0
     trigger_out_delay_us: 0
     trigger_out_enabled: true
-    time_domain: "system"
+    time_domain: "global"
+    color_frame_queue_max_frames: 2      # absorbs decode/publish jitter (warning 'Color frame queue overflow')
+    enable_frame_drop_log: false         # true: logs where frames are lost (SDK_RECEIVE / ROS_PUBLISH)
     
     # --- NOISE FILTERING ---
     enable_decimation_filter: false
@@ -87,9 +91,9 @@ cameras:
     spatial_filter_radius: 2
     enable_temporal_filter: true
     temporal_filter_weight: 0.4
-    temporal_filter_diff_threshold: 20
+    # temporal_filter_diff_threshold: range [0.1, 1], unset = driver default (20 was silently ignored before)
     enable_hole_filling_filter: true
-    hole_filling_filter_mode: 1
+    hole_filling_filter_mode: "FILL_NEAREST"     # FILL_TOP / FILL_NEAREST / FILL_FAREST (string)
     enable_threshold_filter: true
     threshold_filter_max: 5000
     threshold_filter_min: 300
@@ -107,14 +111,16 @@ cameras:
     
     # --- FLUX AND RESOLUTION---
     enable_color: true
+    color_width: 1280                    # explicit: the calibration (camera_rig) checks it
+    color_height: 720
     enable_depth: true
     enable_ir: false
     color_fps: 15
     depth_fps: 15
     ir_fps: 15
-    enable_point_cloud: true
+    enable_point_cloud: false            # clouds rebuilt from depth/image_raw/compressedDepth (17 MB -> 0.4 MB per frame)
     
-    enable_colored_point_cloud: true
+    enable_colored_point_cloud: false
     depth_registration: true
     enable_frame_sync: true
     
@@ -124,7 +130,9 @@ cameras:
     trigger2image_delay_us: 0
     trigger_out_delay_us: 0
     trigger_out_enabled: false
-    time_domain: "system"
+    time_domain: "global"
+    color_frame_queue_max_frames: 2      # absorbs decode/publish jitter (warning 'Color frame queue overflow')
+    enable_frame_drop_log: false         # true: logs where frames are lost (SDK_RECEIVE / ROS_PUBLISH)
     
     # --- NOISE FILTERING ---
     enable_decimation_filter: false
@@ -134,9 +142,9 @@ cameras:
     spatial_filter_radius: 2
     enable_temporal_filter: true
     temporal_filter_weight: 0.4
-    temporal_filter_diff_threshold: 20
+    # temporal_filter_diff_threshold: range [0.1, 1], unset = driver default (20 was silently ignored before)
     enable_hole_filling_filter: true
-    hole_filling_filter_mode: 1
+    hole_filling_filter_mode: "FILL_NEAREST"     # FILL_TOP / FILL_NEAREST / FILL_FAREST (string)
     enable_threshold_filter: true
     threshold_filter_max: 5000
     threshold_filter_min: 300
@@ -154,14 +162,16 @@ cameras:
     
     # --- FLUX AND RESOLUTION---
     enable_color: true
+    color_width: 1280                    # explicit: the calibration (camera_rig) checks it
+    color_height: 720
     enable_depth: true
     enable_ir: false
     color_fps: 15
     depth_fps: 15
     ir_fps: 15
-    enable_point_cloud: true
+    enable_point_cloud: false            # clouds rebuilt from depth/image_raw/compressedDepth (17 MB -> 0.4 MB per frame)
     
-    enable_colored_point_cloud: true
+    enable_colored_point_cloud: false
     depth_registration: true
     enable_frame_sync: true
     
@@ -171,7 +181,9 @@ cameras:
     trigger2image_delay_us: 0
     trigger_out_delay_us: 0
     trigger_out_enabled: false
-    time_domain: "system"
+    time_domain: "global"
+    color_frame_queue_max_frames: 2      # absorbs decode/publish jitter (warning 'Color frame queue overflow')
+    enable_frame_drop_log: false         # true: logs where frames are lost (SDK_RECEIVE / ROS_PUBLISH)
     
     # --- NOISE FILTERING ---
     enable_decimation_filter: false
@@ -181,9 +193,9 @@ cameras:
     spatial_filter_radius: 2
     enable_temporal_filter: true
     temporal_filter_weight: 0.4
-    temporal_filter_diff_threshold: 20
+    # temporal_filter_diff_threshold: range [0.1, 1], unset = driver default (20 was silently ignored before)
     enable_hole_filling_filter: true
-    hole_filling_filter_mode: 1
+    hole_filling_filter_mode: "FILL_NEAREST"     # FILL_TOP / FILL_NEAREST / FILL_FAREST (string)
     enable_threshold_filter: true
     threshold_filter_max: 5000
     threshold_filter_min: 300
